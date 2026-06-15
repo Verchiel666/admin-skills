@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Skills](https://img.shields.io/badge/Skills-2-blue)](.)
+[![Eval](https://img.shields.io/badge/Eval-88%2F100-brightgreen)](.)
 [![OpenClaw](https://img.shields.io/badge/Platform-OpenClaw-FF4500)](https://openclaw.ai)
 
 > 行政办公 AI 技能套件 — 让 AI 成为你的行政助手。
@@ -145,15 +146,26 @@ admin-skills/
 ├── LICENSE
 ├── .gitignore
 ├── official-doc-writer/
-│   ├── SKILL.md              # 核心 Skill 文件
+│   ├── SKILL.md              # 核心 Skill 文件（V9.2）
+│   ├── evals/                 # 评估管道
+│   │   ├── rubric.md          # 5维度100分制评分标准
+│   │   ├── positives.md       # 15个应触发正例
+│   │   ├── negatives.md       # 24个不应触发反例
+│   │   └── forbidden_load.md  # 禁止加载场景
 │   ├── references/
-│   │   ├── doc-templates.md   # 15套公文模板
-│   │   ├── gotchas.md         # AI易犯错误清单
-│   │   └── editing-commands.md # 对话修改指令表
-│   └── examples/
-│       └── evals.md           # 评估测试用例
+│   │   ├── templates.md       # 15+套公文模板
+│   │   ├── common-mistakes.md # 10大常见错误+修正
+│   │   ├── self-check-checklist.md # 提交前自检清单
+│   │   ├── case-library.md    # 5个真实退件案例
+│   │   ├── roi-data.md        # 时间节省数据
+│   │   └── GOTCHAS.md         # 最怕出事的5个区域+品味约束
+│   └── layers/                # 四层分离架构实验
 └── weekly-report-generator/
-    ├── SKILL.md               # 核心 Skill 文件
+    ├── SKILL.md               # 核心 Skill 文件（V5.1）
+    ├── evals/                 # 评估管道
+    │   ├── rubric.md          # 6维度100分制评分标准
+    │   ├── positives.md       # 12个应触发正例
+    │   └── negatives.md       # 14个不应触发反例
     └── references/
         ├── data-panel.md       # 数据面板模板
         └── example-report.md   # 标准周报示例
@@ -166,7 +178,16 @@ admin-skills/
 - **三级渐进披露** — 100字description → 300行 SKILL.md → 按需加载 references
 - **Gotchas 防错** — 记录"AI 默认走偏的路径"，这是 Skill 最有价值的单文件
 - **解释为什么** — 用"为什么重要"替代"MUST do X"
-- **评估用例** — 每个 Skill 配有可验证的测试用例
+- **Eval Pipeline** — 每个 Skill 配独立评估管道（rubric + 正反例），改动前先验证
+
+### 🔬 Eval-Driven 迭代
+
+本项目采用 [SkillOpt](https://arxiv.org/abs/2605.23904) 方法论——每次改动必须经过 baseline 评估 → bounded edit → validation gate：
+
+| Skill | Baseline | 当前 | 关键改进 |
+|-------|----------|------|----------|
+| official-doc-writer | 82.6/100 | 88/100 (V9.2) | 函件硬拦截、信息收集清单、场景强化 |
+| weekly-report-generator | 88/100 | 91+/100 (V5.1) | 周一歧义检查、归类扩展、简报禁凑数 |
 
 ## 🤝 贡献
 
